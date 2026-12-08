@@ -1,0 +1,1412 @@
+/* =====================================================================
+ * Archon Nell HRMS - Employee Self-Service (ESS)
+ * Official Employee Payslip Styles
+ * ===================================================================== */
+
+.payslip-page-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+/* -------------------------------------------------------------
+ * 1. Page Control Toolbar (Kept Intact)
+ * ------------------------------------------------------------- */
+.payslip-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: var(--bg-card, #ffffff);
+    padding: 0.85rem 1.25rem;
+    border-radius: var(--radius-lg, 12px);
+    border: 1px solid var(--border, #e2e8f0);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.payslip-selector-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.payslip-select {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.85rem;
+    border-radius: var(--radius-md, 6px);
+    border: 1px solid var(--border, #cbd5e1);
+    background-color: var(--bg-secondary, #f8fafc);
+    color: var(--text-primary, #0f172a);
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.15s ease;
+    cursor: pointer;
+}
+
+.payslip-select:focus {
+    border-color: var(--primary, #2563eb);
+}
+
+.payslip-actions-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* -------------------------------------------------------------
+ * 2. Official Payslip Document Paper Sheet (.payslip-sheet)
+ * ------------------------------------------------------------- */
+.payslip-sheet {
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: var(--radius-lg, 12px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    padding: 2.25rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+    position: relative;
+    color: var(--text-primary, #0f172a);
+}
+
+/* Document Header */
+.payslip-doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid var(--primary, #1e3a5f);
+    padding-bottom: 1.1rem;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.payslip-doc-company {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+}
+
+.payslip-doc-logo {
+    height: 52px;
+    width: auto;
+    object-fit: contain;
+}
+
+.payslip-doc-company-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary, #1e3a5f);
+    letter-spacing: 0.5px;
+    margin: 0;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.payslip-doc-company-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted, #64748b);
+    margin-top: 0.25rem;
+    line-height: 1.4;
+}
+
+.payslip-doc-details {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+}
+
+.payslip-doc-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary, #1e3a5f);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 0 0 0.2rem 0;
+}
+
+.payslip-doc-ref-row {
+    font-size: 0.78rem;
+    display: flex;
+    gap: 0.4rem;
+}
+
+.payslip-doc-ref-label {
+    color: var(--text-muted, #64748b);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+}
+
+.payslip-doc-ref-val {
+    color: var(--text-primary, #0f172a);
+    font-weight: 700;
+    font-family: var(--font-mono, monospace);
+}
+
+.payslip-doc-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--success, #059669);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    margin-top: 0.2rem;
+}
+
+/* -------------------------------------------------------------
+ * 3. Employee Information Section
+ * ------------------------------------------------------------- */
+.payslip-doc-section {
+    border: 1px solid var(--border, #e2e8f0);
+    background: var(--bg-secondary, #f8fafc);
+    border-radius: var(--radius-md, 8px);
+    padding: 1rem 1.25rem;
+}
+
+.payslip-doc-section-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--primary, #1e3a5f);
+    margin-bottom: 0.75rem;
+    border-left: 3px solid var(--primary, #1e3a5f);
+    padding-left: 0.45rem;
+}
+
+.payslip-doc-emp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem 2rem;
+}
+
+.payslip-doc-emp-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.payslip-doc-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px dashed var(--border, #e2e8f0);
+    font-size: 0.82rem;
+}
+
+.payslip-doc-field:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.payslip-doc-field-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted, #64748b);
+    letter-spacing: 0.3px;
+}
+
+.payslip-doc-field-val {
+    font-weight: 700;
+    color: var(--text-primary, #0f172a);
+    text-align: right;
+}
+
+.payslip-doc-field-val.mono {
+    font-family: var(--font-mono, monospace);
+}
+
+.payslip-doc-id-strip {
+    margin-top: 0.75rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border, #e2e8f0);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-size: 0.75rem;
+    color: var(--text-secondary, #475569);
+}
+
+.payslip-doc-id-strip strong {
+    color: var(--text-primary, #0f172a);
+}
+
+/* -------------------------------------------------------------
+ * 4. Earnings & Deductions Tables (Side by Side)
+ * ------------------------------------------------------------- */
+.payslip-doc-tables-split {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+.payslip-doc-table-block {
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: var(--radius-md, 8px);
+    overflow: hidden;
+    background: var(--bg-card, #ffffff);
+    display: flex;
+    flex-direction: column;
+}
+
+.payslip-doc-table-heading {
+    background: var(--primary, #1e3a5f);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 0.55rem 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.payslip-doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+
+.payslip-doc-table th {
+    background: var(--bg-secondary, #f8fafc);
+    color: var(--text-secondary, #475569);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border, #cbd5e1);
+}
+
+.payslip-doc-table td {
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--border, #f1f5f9);
+    vertical-align: top;
+    color: var(--text-primary, #0f172a);
+}
+
+.payslip-doc-item-title {
+    font-weight: 700;
+    color: var(--text-primary, #0f172a);
+}
+
+.payslip-doc-item-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted, #64748b);
+    margin-top: 0.15rem;
+}
+
+.payslip-doc-amount {
+    text-align: right;
+    font-family: var(--font-mono, monospace);
+    font-weight: 700;
+    font-size: 0.84rem;
+    white-space: nowrap;
+}
+
+.payslip-doc-table-total td {
+    background: var(--bg-secondary, #f8fafc) !important;
+    border-top: 2px solid var(--border, #cbd5e1);
+    padding: 0.65rem 0.75rem;
+    font-weight: 800;
+    font-size: 0.84rem;
+}
+
+/* -------------------------------------------------------------
+ * 5. Prominent Financial Summary (Gross, Deductions & Net Pay)
+ * ------------------------------------------------------------- */
+.payslip-doc-summary-card {
+    background: #0f172a;
+    color: #ffffff;
+    border-radius: var(--radius-lg, 10px);
+    padding: 1.25rem 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
+}
+
+.payslip-doc-summary-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.payslip-doc-summary-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #94a3b8;
+}
+
+.payslip-doc-summary-value {
+    font-size: 1.15rem;
+    font-weight: 800;
+    font-family: var(--font-mono, monospace);
+}
+
+.payslip-doc-summary-net {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.payslip-doc-net-badge {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #94a3b8;
+}
+
+.payslip-doc-net-amount {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #38bdf8;
+    line-height: 1.1;
+    font-family: var(--font-mono, monospace);
+    letter-spacing: -0.5px;
+    margin: 0.15rem 0;
+}
+
+.payslip-doc-net-period {
+    font-size: 0.72rem;
+    color: #94a3b8;
+}
+
+/* -------------------------------------------------------------
+ * 6. Tax & Statutory Contributions Summary Grid
+ * ------------------------------------------------------------- */
+.payslip-doc-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+.payslip-doc-card {
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: var(--radius-md, 8px);
+    background: var(--bg-card, #ffffff);
+    padding: 0.95rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.payslip-doc-card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary, #1e3a5f);
+    border-bottom: 1px solid var(--border, #e2e8f0);
+    padding-bottom: 0.45rem;
+}
+
+.payslip-doc-compact-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+}
+
+.payslip-doc-compact-table th {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--text-muted, #64748b);
+    padding: 0.35rem 0.45rem;
+    border-bottom: 1px solid var(--border, #cbd5e1);
+    font-weight: 700;
+}
+
+.payslip-doc-compact-table td {
+    padding: 0.45rem 0.45rem;
+    border-bottom: 1px solid var(--border, #f1f5f9);
+    color: var(--text-primary, #0f172a);
+}
+
+.compact-total-row td {
+    font-weight: 800;
+    border-top: 1px solid var(--border, #cbd5e1);
+    background: var(--bg-secondary, #f8fafc);
+}
+
+.payslip-doc-card-note {
+    font-size: 0.7rem;
+    color: var(--text-muted, #64748b);
+    line-height: 1.35;
+    margin-top: 0.2rem;
+}
+
+.payslip-doc-ytd-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    background: var(--bg-secondary, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius-sm, 6px);
+    padding: 0.55rem 0.75rem;
+    margin-top: 0.35rem;
+    text-align: center;
+}
+
+.payslip-doc-ytd-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.payslip-doc-ytd-item .ytd-lbl {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted, #64748b);
+}
+
+.payslip-doc-ytd-item .ytd-val {
+    font-size: 0.82rem;
+    font-weight: 800;
+    font-family: var(--font-mono, monospace);
+    color: var(--text-primary, #0f172a);
+}
+
+/* -------------------------------------------------------------
+ * 7. Notes, Signatures & Confidential Footer
+ * ------------------------------------------------------------- */
+.payslip-doc-notes {
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    padding: 0.65rem 0.95rem;
+    border-radius: var(--radius-sm, 6px);
+    font-size: 0.78rem;
+    color: var(--text-primary, #0f172a);
+}
+
+.payslip-doc-footer-signatures {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3.5rem;
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border, #e2e8f0);
+}
+
+.payslip-doc-sig {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.payslip-doc-sig-space {
+    height: 2.5rem;
+    width: 100%;
+}
+
+.payslip-doc-sig-line {
+    border-top: 1.5px solid var(--text-muted, #64748b);
+    width: 240px;
+    max-width: 100%;
+    margin-bottom: 0.4rem;
+}
+
+.payslip-doc-sig-name {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--text-primary, #0f172a);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.payslip-doc-sig-role {
+    font-size: 0.72rem;
+    color: var(--text-muted, #64748b);
+    margin-top: 0.15rem;
+}
+
+.payslip-doc-confidential {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--text-muted, #94a3b8);
+    border-top: 1px dashed var(--border, #cbd5e1);
+    padding-top: 0.85rem;
+    margin-top: 1.5rem;
+}
+
+/* -------------------------------------------------------------
+ * 8. Comparison Modal Styles (Kept Intact)
+ * ------------------------------------------------------------- */
+.comparison-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1.5rem;
+}
+
+.comparison-modal-dialog {
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius-lg, 12px);
+    width: 100%;
+    max-width: 860px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+}
+
+.comparison-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.4rem;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+}
+
+.comparison-modal-body {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.diff-positive {
+    color: var(--success, #059669);
+    font-weight: 700;
+}
+
+.diff-negative {
+    color: var(--danger, #dc2626);
+    font-weight: 700;
+}
+
+.diff-neutral {
+    color: var(--text-muted, #64748b);
+}
+
+/* Helpers */
+.text-success { color: var(--success, #059669) !important; }
+.text-danger { color: var(--danger, #dc2626) !important; }
+
+/* -------------------------------------------------------------
+ * 9. Dark Mode Adaptations
+ * ------------------------------------------------------------- */
+[data-theme='dark'] .payslip-sheet,
+.dark .payslip-sheet {
+    background: var(--bg-card, #1e293b);
+    border-color: #334155;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='dark'] .payslip-doc-company-name,
+.dark .payslip-doc-company-name,
+[data-theme='dark'] .payslip-doc-title,
+.dark .payslip-doc-title {
+    color: #f1f5f9;
+}
+
+[data-theme='dark'] .payslip-doc-section,
+.dark .payslip-doc-section,
+[data-theme='dark'] .payslip-doc-ytd-strip,
+.dark .payslip-doc-ytd-strip {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+[data-theme='dark'] .payslip-doc-table-block,
+.dark .payslip-doc-table-block,
+[data-theme='dark'] .payslip-doc-card,
+.dark .payslip-doc-card {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+[data-theme='dark'] .payslip-doc-table th,
+.dark .payslip-doc-table th,
+[data-theme='dark'] .payslip-doc-compact-table th,
+.dark .payslip-doc-compact-table th,
+[data-theme='dark'] .payslip-doc-table-total td,
+.dark .payslip-doc-table-total td,
+[data-theme='dark'] .compact-total-row td,
+.dark .compact-total-row td {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+[data-theme='dark'] .payslip-doc-table td,
+.dark .payslip-doc-table td,
+[data-theme='dark'] .payslip-doc-compact-table td,
+.dark .payslip-doc-compact-table td {
+    border-color: #334155;
+}
+
+/* -------------------------------------------------------------
+ * 10. Responsive Breakpoints
+ * ------------------------------------------------------------- */
+@media (max-width: 860px) {
+    .payslip-sheet {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .payslip-doc-emp-grid,
+    .payslip-doc-tables-split,
+    .payslip-doc-details-grid,
+    .payslip-doc-footer-signatures {
+        grid-template-columns: 1fr;
+    }
+
+    .payslip-doc-summary-card {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: left;
+    }
+
+    .payslip-doc-summary-net {
+        align-items: flex-start;
+        text-align: left;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 0.85rem;
+    }
+
+    .payslip-doc-ytd-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .payslip-doc-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .payslip-doc-details {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .payslip-doc-ytd-strip {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* -------------------------------------------------------------
+ * 11. Dedicated Print Styles (@media print & A4 Formatting)
+ * Official Company Payslip Document Print Layout
+ * ------------------------------------------------------------- */
+@page {
+    size: A4 portrait;
+    margin: 10mm 12mm 10mm 12mm;
+}
+
+@media print {
+    /* 1. Global Print Color & Typography Resets */
+    html,
+    body,
+    body.dark,
+    body[data-theme='dark'] {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        height: auto !important;
+        --primary: #1e3a5f !important;
+        --primary-light: #2563eb !important;
+        --accent: #2563eb !important;
+        --text-primary: #0f172a !important;
+        --text-secondary: #334155 !important;
+        --text-muted: #64748b !important;
+        --bg-primary: #ffffff !important;
+        --bg-secondary: #f8fafc !important;
+        --bg-tertiary: #f1f5f9 !important;
+        --bg-card: #ffffff !important;
+        --border: #cbd5e1 !important;
+        --border-light: #e2e8f0 !important;
+        --success: #15803d !important;
+        --danger: #b91c1c !important;
+        --warning: #b45309 !important;
+    }
+
+    /* 2. Hide Entire Application Shell & Non-Payslip UI */
+    .sidebar,
+    .header,
+    .sidebar-scrim,
+    #sidebarScrim,
+    nav,
+    .page-header,
+    .payslip-toolbar,
+    .comparison-modal-overlay,
+    .tooltip-host,
+    .tooltip-portal,
+    .hrms-tooltip-portal,
+    .announcement-viewer-overlay,
+    .mobile-menu-toggle,
+    button,
+    .btn,
+    .chart-state-box,
+    .swal2-container,
+    .archon-alert {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+
+    /* 3. Unbind All Parent Layout Constraints (No Flex/Scrollbar/100vh artifacts) */
+    html,
+    body,
+    #root,
+    .app-layout,
+    .layout-body,
+    .main-content,
+    .content-area,
+    #contentArea,
+    .page,
+    #page-my-payslip,
+    .payslip-page-container {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        overflow: visible !important;
+        float: none !important;
+    }
+
+    /* 4. Official Payslip Document Sheet Frame */
+    .payslip-sheet,
+    body.dark .payslip-sheet,
+    [data-theme='dark'] .payslip-sheet,
+    .dark .payslip-sheet {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 9px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        padding: 12px 16px !important;
+        background: #ffffff !important;
+        border: 1.5px solid #1e3a5f !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+        color: #0f172a !important;
+        page-break-inside: auto;
+        break-inside: auto;
+        font-size: 8.5pt !important;
+        line-height: 1.3 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 5. Document Header */
+    .payslip-doc-header {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: flex-start !important;
+        border-bottom: 2px solid #1e3a5f !important;
+        padding-bottom: 8px !important;
+        gap: 16px !important;
+        flex-wrap: nowrap !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .payslip-doc-company {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 12px !important;
+    }
+
+    .payslip-doc-logo {
+        height: 44px !important;
+        width: auto !important;
+        object-fit: contain !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .payslip-doc-company-name,
+    body.dark .payslip-doc-company-name,
+    [data-theme='dark'] .payslip-doc-company-name,
+    .dark .payslip-doc-company-name {
+        font-size: 13pt !important;
+        font-weight: 800 !important;
+        color: #1e3a5f !important;
+        letter-spacing: 0.5px !important;
+        margin: 0 !important;
+        line-height: 1.15 !important;
+        text-transform: uppercase !important;
+    }
+
+    .payslip-doc-company-meta {
+        font-size: 7.5pt !important;
+        color: #475569 !important;
+        margin-top: 2px !important;
+        line-height: 1.3 !important;
+    }
+
+    .payslip-doc-details {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        text-align: right !important;
+        gap: 2px !important;
+    }
+
+    .payslip-doc-title,
+    body.dark .payslip-doc-title,
+    [data-theme='dark'] .payslip-doc-title,
+    .dark .payslip-doc-title {
+        font-size: 13pt !important;
+        font-weight: 800 !important;
+        color: #1e3a5f !important;
+        letter-spacing: 1px !important;
+        text-transform: uppercase !important;
+        margin: 0 0 2px 0 !important;
+    }
+
+    .payslip-doc-ref-row {
+        font-size: 7.5pt !important;
+        display: flex !important;
+        gap: 4px !important;
+    }
+
+    .payslip-doc-ref-label {
+        color: #475569 !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        font-size: 7pt !important;
+    }
+
+    .payslip-doc-ref-val {
+        color: #0f172a !important;
+        font-weight: 700 !important;
+        font-family: 'Roboto Mono', 'Courier New', monospace !important;
+    }
+
+    .payslip-doc-status-badge {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        padding: 2px 6px !important;
+        border-radius: 999px !important;
+        font-size: 6.5pt !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        background: #dcfce7 !important;
+        color: #166534 !important;
+        border: 1px solid #86efac !important;
+        margin-top: 2px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* 6. Employee Information Section (Forced 2-Column Grid) */
+    .payslip-doc-section,
+    body.dark .payslip-doc-section,
+    [data-theme='dark'] .payslip-doc-section,
+    .dark .payslip-doc-section {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 5px !important;
+        padding: 7px 10px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .payslip-doc-section-title {
+        font-size: 7.5pt !important;
+        font-weight: 800 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        color: #1e3a5f !important;
+        margin-bottom: 5px !important;
+        border-left: 3px solid #1e3a5f !important;
+        padding-left: 5px !important;
+    }
+
+    .payslip-doc-emp-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 4px 18px !important;
+    }
+
+    .payslip-doc-emp-col {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 3px !important;
+    }
+
+    .payslip-doc-field {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: baseline !important;
+        padding-bottom: 2px !important;
+        border-bottom: 1px dashed #cbd5e1 !important;
+        font-size: 7.5pt !important;
+    }
+
+    .payslip-doc-field-label {
+        font-size: 7pt !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        color: #475569 !important;
+    }
+
+    .payslip-doc-field-val {
+        font-weight: 700 !important;
+        color: #0f172a !important;
+        text-align: right !important;
+    }
+
+    .payslip-doc-field-val.mono {
+        font-family: 'Roboto Mono', 'Courier New', monospace !important;
+    }
+
+    .payslip-doc-id-strip,
+    body.dark .payslip-doc-id-strip,
+    [data-theme='dark'] .payslip-doc-id-strip,
+    .dark .payslip-doc-id-strip {
+        margin-top: 5px !important;
+        padding-top: 4px !important;
+        border-top: 1px solid #cbd5e1 !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 4px 14px !important;
+        font-size: 7pt !important;
+        color: #334155 !important;
+        background: transparent !important;
+    }
+
+    .payslip-doc-id-strip strong {
+        color: #0f172a !important;
+    }
+
+    /* 7. Earnings & Deductions Tables (Side by Side 2-Column Split) */
+    .payslip-doc-tables-split {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .payslip-doc-table-block,
+    body.dark .payslip-doc-table-block,
+    [data-theme='dark'] .payslip-doc-table-block,
+    .dark .payslip-doc-table-block {
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 5px !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+        display: flex !important;
+        flex-direction: column !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .payslip-doc-table-heading {
+        background: #1e3a5f !important;
+        color: #ffffff !important;
+        font-size: 7.5pt !important;
+        font-weight: 800 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        padding: 4px 8px !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .payslip-doc-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 7.5pt !important;
+    }
+
+    .payslip-doc-table th,
+    body.dark .payslip-doc-table th,
+    [data-theme='dark'] .payslip-doc-table th,
+    .dark .payslip-doc-table th {
+        background: #f1f5f9 !important;
+        color: #334155 !important;
+        font-size: 7pt !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.3px !important;
+        padding: 4px 6px !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .payslip-doc-table td,
+    body.dark .payslip-doc-table td,
+    [data-theme='dark'] .payslip-doc-table td,
+    .dark .payslip-doc-table td {
+        padding: 4px 6px !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        vertical-align: top !important;
+        color: #0f172a !important;
+        background: #ffffff !important;
+    }
+
+    .payslip-doc-item-title {
+        font-weight: 700 !important;
+        color: #0f172a !important;
+        font-size: 7.5pt !important;
+    }
+
+    .payslip-doc-item-sub {
+        font-size: 6.5pt !important;
+        color: #64748b !important;
+        margin-top: 1px !important;
+    }
+
+    .payslip-doc-amount {
+        text-align: right !important;
+        font-family: 'Roboto Mono', 'Courier New', monospace !important;
+        font-weight: 700 !important;
+        font-size: 7.5pt !important;
+        white-space: nowrap !important;
+    }
+
+    .payslip-doc-amount.text-success {
+        color: #15803d !important;
+    }
+
+    .payslip-doc-amount.text-danger {
+        color: #b91c1c !important;
+    }
+
+    .payslip-doc-table-total td,
+    body.dark .payslip-doc-table-total td,
+    [data-theme='dark'] .payslip-doc-table-total td,
+    .dark .payslip-doc-table-total td {
+        background: #f8fafc !important;
+        border-top: 2px solid #cbd5e1 !important;
+        padding: 5px 6px !important;
+        font-weight: 800 !important;
+        font-size: 7.5pt !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* 8. Financial Summary Card (Horizontal Row with Highlighted NET PAY) */
+    .payslip-doc-summary-card {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border-radius: 6px !important;
+        padding: 8px 14px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 16px !important;
+        border: 1.5px solid #1e3a5f !important;
+        box-shadow: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .payslip-doc-summary-col {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 2px !important;
+    }
+
+    .payslip-doc-summary-label {
+        font-size: 7pt !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        color: #475569 !important;
+    }
+
+    .payslip-doc-summary-value {
+        font-size: 10pt !important;
+        font-weight: 800 !important;
+        font-family: 'Roboto Mono', 'Courier New', monospace !important;
+    }
+
+    .payslip-doc-summary-value.text-success {
+        color: #15803d !important;
+    }
+
+    .payslip-doc-summary-value.text-danger {
+        color: #b91c1c !important;
+    }
+
+    .payslip-doc-summary-net {
+        text-align: right !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        border: none !important;
+        padding: 0 !important;
+    }
+
+    .payslip-doc-net-badge {
+        font-size: 7pt !important;
+        font-weight: 800 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1px !important;
+        color: #1e3a5f !important;
+    }
+
+    .payslip-doc-net-amount {
+        font-size: 16pt !important;
+        font-weight: 800 !important;
+        color: #1e3a5f !important;
+        line-height: 1.1 !important;
+        font-family: 'Roboto Mono', 'Courier New', monospace !important;
+        letter-spacing: -0.5px !important;
+        margin: 1px 0 !important;
+    }
+
+    .payslip-doc-net-period {
+        font-size: 7pt !important;
+        color: #64748b !important;
+    }
+
+    /* 9. Tax & Contributions Grid (Forced 2-Column Grid) */
+    .payslip-doc-details-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .payslip-doc-card,
+    body.dark .payslip-doc-card,
+    [data-theme='dark'] .payslip-doc-card,
+    .dark .payslip-doc-card {
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 5px !important;
+        background: #ffffff !important;
+        padding: 6px 9px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 4px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .payslip-doc-card-title {
+        display: flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        font-size: 7.5pt !important;
+        font-weight: 800 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        color: #1e3a5f !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        padding-bottom: 3px !important;
+    }
+
+    .payslip-doc-compact-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 7.2pt !important;
+    }
+
+    .payslip-doc-compact-table th,
+    body.dark .payslip-doc-compact-table th,
+    [data-theme='dark'] .payslip-doc-compact-table th,
+    .dark .payslip-doc-compact-table th {
+        font-size: 6.8pt !important;
+        text-transform: uppercase !important;
+        color: #475569 !important;
+        padding: 2px 4px !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        font-weight: 700 !important;
+        background: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .payslip-doc-compact-table td,
+    body.dark .payslip-doc-compact-table td,
+    [data-theme='dark'] .payslip-doc-compact-table td,
+    .dark .payslip-doc-compact-table td {
+        padding: 3px 4px !important;
+        border-bottom: 1px solid #f1f5f9 !important;
+        color: #0f172a !important;
+        background: #ffffff !important;
+    }
+
+    .compact-total-row td,
+    body.dark .compact-total-row td,
+    [data-theme='dark'] .compact-total-row td,
+    .dark .compact-total-row td {
+        font-weight: 800 !important;
+        border-top: 1px solid #cbd5e1 !important;
+        background: #f8fafc !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .payslip-doc-card-note {
+        font-size: 6.5pt !important;
+        color: #64748b !important;
+        line-height: 1.25 !important;
+        margin-top: 2px !important;
+    }
+
+    .payslip-doc-ytd-strip,
+    body.dark .payslip-doc-ytd-strip,
+    [data-theme='dark'] .payslip-doc-ytd-strip,
+    .dark .payslip-doc-ytd-strip {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 4px !important;
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 4px !important;
+        padding: 4px 6px !important;
+        margin-top: 2px !important;
+        text-align: center !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .payslip-doc-ytd-item {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1px !important;
+    }
+
+    .payslip-doc-ytd-item .ytd-lbl {
+        font-size: 6.2pt !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        color: #64748b !important;
+    }
+
+    .payslip-doc-ytd-item .ytd-val {
+        font-size: 7.5pt !important;
+        font-weight: 800 !important;
+        font-family: 'Roboto Mono', 'Courier New', monospace !important;
+        color: #0f172a !important;
+    }
+
+    /* 10. Notes, Signatures & Confidential Footer */
+    .payslip-doc-notes {
+        background: #fffbeb !important;
+        border: 1px solid #fcd34d !important;
+        padding: 5px 8px !important;
+        border-radius: 4px !important;
+        font-size: 7.2pt !important;
+        color: #92400e !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .payslip-doc-footer-signatures {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 24px !important;
+        margin-top: 8px !important;
+        padding-top: 6px !important;
+        border-top: 1px solid #cbd5e1 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .payslip-doc-sig {
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    .payslip-doc-sig-space {
+        height: 28px !important;
+        width: 100% !important;
+    }
+
+    .payslip-doc-sig-line {
+        border-top: 1px solid #475569 !important;
+        width: 200px !important;
+        max-width: 90% !important;
+        margin-bottom: 3px !important;
+    }
+
+    .payslip-doc-sig-name {
+        font-size: 7.5pt !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.3px !important;
+    }
+
+    .payslip-doc-sig-role {
+        font-size: 6.8pt !important;
+        color: #64748b !important;
+        margin-top: 1px !important;
+    }
+
+    .payslip-doc-confidential {
+        text-align: center !important;
+        font-size: 6.8pt !important;
+        color: #64748b !important;
+        border-top: 1px dashed #cbd5e1 !important;
+        padding-top: 4px !important;
+        margin-top: 6px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+}

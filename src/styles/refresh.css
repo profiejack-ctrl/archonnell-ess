@@ -1,0 +1,69 @@
+/* Refresh button of the HR pages (components/PageRefresh.tsx). Theme tokens only, so dark mode follows. */
+
+.btn.btn-refresh {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    gap: 0.45rem;
+    padding: 0 1.05rem;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-light);
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.btn.btn-refresh .lc { transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
+
+.btn.btn-refresh:hover:not(:disabled) {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+}
+.btn.btn-refresh:hover:not(:disabled) .lc { transform: rotate(180deg); }
+.btn.btn-refresh:active:not(:disabled) { transform: translateY(0) scale(0.97); box-shadow: var(--shadow-sm); }
+.btn.btn-refresh:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Refreshing: spinning icon and a light running along the bottom edge. */
+.btn.btn-refresh.is-refreshing { cursor: progress; opacity: 1; }
+.btn.btn-refresh.is-refreshing::after {
+    content: '';
+    position: absolute;
+    left: -40%;
+    bottom: 0;
+    width: 40%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: refresh-sweep 1s ease-in-out infinite;
+}
+@keyframes refresh-sweep { to { left: 100%; } }
+
+/* Just refreshed: a short green confirmation. */
+.btn.btn-refresh.is-done {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: #059669;
+}
+.btn.btn-refresh.is-done .lc { animation: refresh-pop 0.35s ease-out; }
+@keyframes refresh-pop { from { transform: scale(0.4); } 70% { transform: scale(1.15); } to { transform: scale(1); } }
+
+/* Phones: a round icon-only button (the label stays for screen readers). */
+@media (max-width: 640px) {
+    .btn.btn-refresh { width: 2.5rem; height: 2.5rem; padding: 0; justify-content: center; }
+    .btn.btn-refresh .btn-refresh-label {
+        position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn.btn-refresh, .btn.btn-refresh .lc { transition: none; }
+    .btn.btn-refresh:hover:not(:disabled) .lc { transform: none; }
+    .btn.btn-refresh.is-refreshing::after, .btn.btn-refresh.is-done .lc { animation: none; }
+}

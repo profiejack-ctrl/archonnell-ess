@@ -1,0 +1,1304 @@
+/* =====================================================================
+ * Archon Nell HRMS - Employee Performance Analysis Stylesheet
+ * Native HRMS Design System Alignment
+ * ===================================================================== */
+
+/* Module Navigation Tabs (Aligned with .att-tabs & .att-tab) */
+.perf-nav-tabs,
+.att-tabs {
+    display: flex;
+    gap: 0.25rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.perf-nav-tab,
+.att-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.7rem 1rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: var(--transition);
+}
+
+.perf-nav-tab:hover,
+.att-tab:hover {
+    color: var(--text-primary);
+}
+
+.perf-nav-tab.active,
+.att-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+/* =====================================================================
+ * Evaluation Criteria Sub-Section Switcher (.att-sections)
+ * Aligned with Employee Records Management Standards (.btn-primary / .btn-outline)
+ * ===================================================================== */
+#performance-analysis .att-sections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0;
+}
+
+#performance-analysis .att-sections .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    text-decoration: none;
+    line-height: 1.25;
+}
+
+#performance-analysis .att-sections .btn .lc {
+    font-size: 1rem;
+    margin: 0;
+}
+
+#performance-analysis .att-sections .btn-outline {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+#performance-analysis .att-sections .btn-outline:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--bg-secondary);
+}
+
+#performance-analysis .att-sections .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    border: 1px solid var(--accent);
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.2);
+}
+
+#performance-analysis .att-sections .btn-primary:hover:not(:disabled) {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+#performance-analysis .att-sections .btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+#performance-analysis .att-sections .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+    #performance-analysis .att-sections {
+        width: 100%;
+        gap: 0.5rem;
+    }
+    #performance-analysis .att-sections .btn {
+        flex: 1 1 calc(50% - 0.25rem);
+        justify-content: center;
+    }
+}
+
+/* =====================================================================
+ * 5-Point Performance Rating Badges
+ * Aligned with standard HRMS .badge tokens
+ * ===================================================================== */
+.badge-rating-5,
+.perf-rating-5 {
+    background: #d1fae5;
+    color: #065f46;
+}
+.badge-rating-4,
+.perf-rating-4 {
+    background: #dbeafe;
+    color: #1e40af;
+}
+.badge-rating-3,
+.perf-rating-3 {
+    background: #ccfbf1;
+    color: #0f766e;
+}
+.badge-rating-2,
+.perf-rating-2 {
+    background: #fef3c7;
+    color: #92400e;
+}
+.badge-rating-1,
+.perf-rating-1 {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+body.dark .badge-rating-5,
+body.dark .perf-rating-5 {
+    background: #064e3b;
+    color: #6ee7b7;
+}
+body.dark .badge-rating-4,
+body.dark .perf-rating-4 {
+    background: #1e3a8a;
+    color: #93c5fd;
+}
+body.dark .badge-rating-3,
+body.dark .perf-rating-3 {
+    background: #134e4a;
+    color: #5eead4;
+}
+body.dark .badge-rating-2,
+body.dark .perf-rating-2 {
+    background: #78350f;
+    color: #fcd34d;
+}
+body.dark .badge-rating-1,
+body.dark .perf-rating-1 {
+    background: #7f1d1d;
+    color: #fca5a5;
+}
+
+/* =====================================================================
+ * Interactive 1-5 Rating Selector (Form Scoring)
+ * ===================================================================== */
+.perf-rating-group {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+}
+
+.perf-rating-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.perf-rating-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--bg-secondary);
+}
+
+.perf-rating-btn.active-5 {
+    background: var(--success);
+    color: #ffffff;
+    border-color: var(--success);
+}
+.perf-rating-btn.active-4 {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+.perf-rating-btn.active-3 {
+    background: #0d9488;
+    color: #ffffff;
+    border-color: #0d9488;
+}
+.perf-rating-btn.active-2 {
+    background: var(--warning);
+    color: #ffffff;
+    border-color: var(--warning);
+}
+.perf-rating-btn.active-1 {
+    background: var(--danger);
+    color: #ffffff;
+    border-color: var(--danger);
+}
+
+/* Scale Guide Pill */
+.perf-scale-legend {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.perf-scale-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.perf-scale-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* =====================================================================
+ * Structured Criteria Scoring Cards
+ * ===================================================================== */
+.perf-criteria-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+.perf-criterion-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.125rem 1.25rem;
+    transition: var(--transition);
+}
+
+.perf-criterion-card:hover {
+    border-color: var(--accent);
+}
+
+.perf-criterion-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.perf-criterion-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.perf-criterion-code-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+.perf-criterion-desc {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    margin-top: 0.25rem;
+}
+
+.perf-criterion-body-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    align-items: flex-start;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-light, var(--border));
+}
+
+@media (max-width: 768px) {
+    .perf-criterion-body-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.perf-criterion-rating-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.perf-criterion-rating-caption {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    min-height: 1.1rem;
+}
+
+/* Weight Badge */
+.perf-weight-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-sm);
+}
+
+.perf-weight-badge.valid {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.perf-weight-badge.invalid {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+body.dark .perf-weight-badge.valid {
+    background: #064e3b;
+    color: #6ee7b7;
+}
+
+body.dark .perf-weight-badge.invalid {
+    background: #7f1d1d;
+    color: #fca5a5;
+}
+
+/* =====================================================================
+ * Employee Profile Card (Forms & Details)
+ * ===================================================================== */
+.perf-emp-profile-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.perf-avatar-initials {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: var(--primary);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* =====================================================================
+ * Radial / Circular Score Visualization
+ * ===================================================================== */
+.perf-radial-container {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.perf-radial-score {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+}
+
+.perf-radial-score svg {
+    transform: rotate(-90deg);
+}
+
+.perf-radial-bg-circle {
+    stroke: var(--border);
+}
+
+.perf-radial-value-circle {
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.4s ease;
+}
+
+.perf-radial-center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    line-height: 1;
+}
+
+.perf-radial-center-val {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.perf-radial-center-sub {
+    font-size: 0.625rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* =====================================================================
+ * PIP Stepper
+ * ===================================================================== */
+.perf-pip-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    margin: 1.25rem 0;
+}
+
+.perf-pip-stepper::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 1.5rem;
+    right: 1.5rem;
+    height: 2px;
+    background: var(--border);
+    z-index: 1;
+    transform: translateY(-50%);
+}
+
+.perf-pip-step {
+    position: relative;
+    z-index: 2;
+    background: var(--bg-primary);
+    padding: 0 0.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.perf-pip-step-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    border: 2px solid var(--border);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.perf-pip-step.completed .perf-pip-step-circle {
+    background: var(--success);
+    border-color: var(--success);
+    color: #ffffff;
+}
+
+.perf-pip-step.active .perf-pip-step-circle {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.perf-pip-step-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+/* =====================================================================
+ * Workflow Timeline
+ * ===================================================================== */
+.perf-timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin: 1.25rem 0;
+}
+
+.perf-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: var(--border);
+}
+
+.perf-timeline-item {
+    position: relative;
+    margin-bottom: 1.25rem;
+}
+
+.perf-timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.perf-timeline-point {
+    position: absolute;
+    left: -2rem;
+    top: 0.2rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    border: 2px solid var(--bg-primary);
+}
+
+.perf-timeline-body {
+    background: var(--bg-secondary);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+}
+
+.perf-timeline-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+}
+
+.perf-timeline-user {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+}
+
+.perf-timeline-time {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.perf-timeline-action {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.perf-timeline-comment {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+    font-style: italic;
+}
+
+/* =====================================================================
+ * Table Alignment and Spacing
+ * Consistent with HRMS Table Design Standards (Records Reference)
+ * ===================================================================== */
+#performance-analysis .card.hover-card:has(.data-table):hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+    border-color: var(--border-light);
+}
+
+#performance-analysis .data-table,
+.perf-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+#performance-analysis .data-table th,
+.perf-table th {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+#performance-analysis .data-table td,
+.perf-table td {
+    padding: 0.85rem 1rem;
+    font-size: 0.8125rem;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+#performance-analysis .data-table tbody tr,
+.perf-table tbody tr {
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#performance-analysis .data-table tbody tr:hover,
+#performance-analysis .data-table tbody tr:focus-within,
+.perf-table tbody tr:hover,
+.perf-table tbody tr:focus-within {
+    background: var(--accent-bg);
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
+#performance-analysis .data-table tbody tr:has(td[colspan]):hover,
+.perf-table tbody tr:has(td[colspan]):hover {
+    background: transparent;
+    box-shadow: none;
+}
+
+/* =====================================================================
+ * Action Buttons & Alignment (Standardized with Employee Records & HRMS)
+ * ===================================================================== */
+#performance-analysis .data-table th.actions-col,
+#performance-analysis .data-table td.actions-col,
+#my-performance .data-table th.actions-col,
+#my-performance .data-table td.actions-col {
+    width: 1%;
+    white-space: nowrap;
+    text-align: right;
+    vertical-align: middle;
+}
+
+#performance-analysis .data-table td.actions-col .row-actions,
+#my-performance .data-table td.actions-col .row-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    vertical-align: middle;
+}
+
+/* Base Row Action Button Styling (Fixed 32px Circular Hitbox) */
+#performance-analysis .row-actions .row-action,
+#my-performance .row-actions .row-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+#performance-analysis .row-actions .row-action .lc,
+#my-performance .row-actions .row-action .lc {
+    font-size: 1rem;
+    margin: 0;
+    transition: color 0.15s ease;
+}
+
+/* Default Tone Action Button (View Appraisal, View Details, Official PDF) */
+#performance-analysis .row-action--default,
+#performance-analysis .row-action:not([class*="row-action--"]),
+#my-performance .row-action--default,
+#my-performance .row-action:not([class*="row-action--"]) {
+    color: var(--text-secondary);
+}
+
+#performance-analysis .row-action--default:hover:not(:disabled),
+#performance-analysis .row-action:not([class*="row-action--"]):hover:not(:disabled),
+#my-performance .row-action--default:hover:not(:disabled),
+#my-performance .row-action:not([class*="row-action--"]):hover:not(:disabled) {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+/* Primary Tone Action Button (Edit Evaluation, Edit Criterion, Edit Period) */
+#performance-analysis .row-action--primary,
+#my-performance .row-action--primary {
+    color: var(--accent);
+}
+
+#performance-analysis .row-action--primary:hover:not(:disabled),
+#my-performance .row-action--primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+}
+
+/* Danger Tone Action Button (Delete Evaluation, Delete Criterion, Delete Period, Manage PIP) */
+#performance-analysis .row-action--danger,
+#my-performance .row-action--danger {
+    color: var(--danger);
+}
+
+#performance-analysis .row-action--danger:hover:not(:disabled),
+#my-performance .row-action--danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--danger) 14%, transparent);
+    color: var(--danger);
+}
+
+/* Success Tone Action Button (Activate Criterion, Approve) */
+#performance-analysis .row-action--success,
+#my-performance .row-action--success {
+    color: var(--success);
+}
+
+#performance-analysis .row-action--success:hover:not(:disabled),
+#my-performance .row-action--success:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--success) 14%, transparent);
+    color: var(--success);
+}
+
+/* Warning Tone Action Button (Deactivate Criterion, PIP Warnings) */
+#performance-analysis .row-action--warning,
+#my-performance .row-action--warning {
+    color: var(--warning);
+}
+
+#performance-analysis .row-action--warning:hover:not(:disabled),
+#my-performance .row-action--warning:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--warning) 16%, transparent);
+    color: var(--warning);
+}
+
+/* Active / Pressed State */
+#performance-analysis .row-action:active:not(:disabled),
+#my-performance .row-action:active:not(:disabled) {
+    transform: scale(0.94);
+}
+
+/* Keyboard Focus Visible */
+#performance-analysis .row-action:focus-visible,
+#my-performance .row-action:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    outline-offset: 2px;
+}
+#performance-analysis .row-action--danger:focus-visible,
+#my-performance .row-action--danger:focus-visible {
+    outline-color: color-mix(in srgb, var(--danger) 35%, transparent);
+}
+#performance-analysis .row-action--success:focus-visible,
+#my-performance .row-action--success:focus-visible {
+    outline-color: color-mix(in srgb, var(--success) 35%, transparent);
+}
+#performance-analysis .row-action--warning:focus-visible,
+#my-performance .row-action--warning:focus-visible {
+    outline-color: color-mix(in srgb, var(--warning) 35%, transparent);
+}
+
+/* Disabled Row Actions */
+#performance-analysis .row-action:disabled,
+#my-performance .row-action:disabled {
+    opacity: 0.35 !important;
+    cursor: not-allowed !important;
+    background: transparent !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Dropdown Menu Items Tone Hover States (.row-actions-menu) */
+.row-actions-menu .row-actions-item {
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.row-actions-menu .row-actions-item:hover:not(:disabled) {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+.row-actions-menu .row-actions-item--primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent);
+}
+.row-actions-menu .row-actions-item--danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    color: var(--danger);
+}
+.row-actions-menu .row-actions-item--success:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--success) 12%, transparent);
+    color: var(--success);
+}
+.row-actions-menu .row-actions-item--warning:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--warning) 14%, transparent);
+    color: var(--warning);
+}
+
+/* Keyboard Focus for Interactive Form Elements & Buttons */
+#performance-analysis :is(.btn, .row-action, .form-select, .form-input, select):focus-visible,
+#my-performance :is(.btn, .row-action, .form-select, .form-input, select):focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    outline-offset: 2px;
+}
+
+/* Button Active and Disabled Consistency (Page & Modals) */
+#performance-analysis .btn:active:not(:disabled),
+#my-performance .btn:active:not(:disabled),
+.modal:has(#criterionForm, #periodForm, #pipForm, .perf-timeline) .btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+}
+#performance-analysis .btn:disabled,
+#my-performance .btn:disabled,
+.modal:has(#criterionForm, #periodForm, #pipForm, .perf-timeline) .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Table Pagination Bar & Buttons */
+.perf-table-pagination {
+    padding: 0.875rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.perf-table-pagination .btn-outline {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+.perf-table-pagination .btn-outline:hover:not(:disabled) {
+    background: var(--bg-secondary);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.perf-table-pagination .btn-outline:active:not(:disabled) {
+    transform: scale(0.96);
+}
+.perf-table-pagination .btn-outline:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: transparent !important;
+    border-color: var(--border) !important;
+    color: var(--text-secondary) !important;
+    transform: none !important;
+}
+
+/* =====================================================================
+ * Enhanced Edit Criterion Button & Modal Styling
+ * ===================================================================== */
+/* Row Action: Edit Criterion Button Enhancement */
+#performance-analysis .btn-edit-criterion,
+#performance-analysis .row-action--primary {
+    color: var(--accent);
+    position: relative;
+    border: none;
+    border-radius: 50%;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+}
+
+#performance-analysis .btn-edit-criterion:hover:not(:disabled),
+#performance-analysis .row-action--primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 14%, transparent) !important;
+    color: var(--accent) !important;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+#performance-analysis .btn-edit-criterion:active:not(:disabled),
+#performance-analysis .row-action--primary:active:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 24%, transparent) !important;
+    transform: scale(0.92);
+}
+
+#performance-analysis .btn-edit-criterion:focus-visible,
+#performance-analysis .row-action--primary:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    outline-offset: 2px;
+}
+
+/* Criterion Modal Dialog & Form Alignment */
+.modal:has(#criterionForm) .modal {
+    max-width: 600px;
+    border-radius: var(--radius-xl);
+}
+
+#criterionForm .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+#criterionForm .form-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+}
+
+#criterionForm .form-hint {
+    font-size: 0.725rem;
+    color: var(--text-secondary);
+    line-height: 1.35;
+    margin-top: 0.15rem;
+}
+
+#criterionForm .form-input,
+#criterionForm .form-select {
+    width: 100%;
+    height: 38px;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.875rem;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+#criterionForm textarea.form-input {
+    height: auto;
+    min-height: 84px;
+    resize: vertical;
+    line-height: 1.45;
+}
+
+#criterionForm .form-input:focus,
+#criterionForm .form-select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+#criterionForm .form-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Active Status & Sort Order Card */
+#criterionForm .criterion-status-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    gap: 1rem;
+    flex-wrap: wrap;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+#criterionForm .criterion-status-card:hover {
+    border-color: var(--accent-light, var(--border));
+}
+
+#criterionForm .criterion-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+#criterionForm .criterion-checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    margin: 0;
+}
+
+/* Modal Footer Buttons */
+.modal:has(#criterionForm) .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+}
+
+.modal:has(#criterionForm) #criterionCancelBtn {
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.modal:has(#criterionForm) #criterionCancelBtn:hover:not(:disabled) {
+    background: var(--bg-tertiary);
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+.modal:has(#criterionForm) #criterionSaveBtn {
+    transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+.modal:has(#criterionForm) #criterionSaveBtn:hover:not(:disabled) {
+    opacity: 0.94;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.modal:has(#criterionForm) #criterionSaveBtn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+}
+
+/* =====================================================================
+ * Standardized HRMS Floating Tooltips & Hover Text Boxes
+ * High-Contrast Translucent Blur Floating Portal (Never Clipped)
+ * ===================================================================== */
+.hrms-tooltip-portal {
+    position: fixed;
+    z-index: 99999;
+    pointer-events: none;
+    user-select: none;
+}
+
+.hrms-tooltip-top {
+    animation: hrmsTooltipFadeInTop 0.14s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hrms-tooltip-bottom {
+    animation: hrmsTooltipFadeInBottom 0.14s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hrmsTooltipFadeInTop {
+    from {
+        opacity: 0;
+        transform: translateY(3px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes hrmsTooltipFadeInBottom {
+    from {
+        opacity: 0;
+        transform: translateY(-3px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.hrms-tooltip-content {
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-md, 6px);
+    padding: 0.42rem 0.72rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.35;
+    box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.4), 0 4px 8px -2px rgba(0, 0, 0, 0.2);
+    max-width: 290px;
+    text-align: center;
+    word-wrap: break-word;
+    letter-spacing: 0.01em;
+}
+
+/* Arrow indicator */
+.hrms-tooltip-arrow {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    pointer-events: none;
+}
+
+.hrms-tooltip-top .hrms-tooltip-arrow {
+    bottom: -5px;
+    border-top: 5px solid rgba(15, 23, 42, 0.94);
+}
+
+.hrms-tooltip-bottom .hrms-tooltip-arrow {
+    top: -5px;
+    border-bottom: 5px solid rgba(15, 23, 42, 0.94);
+}
+
+/* Dark Mode Tooltip Theme Alignment */
+body.dark .hrms-tooltip-content {
+    background: rgba(30, 41, 59, 0.96);
+    border-color: rgba(148, 163, 184, 0.25);
+    color: #ffffff;
+    box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.55);
+}
+
+body.dark .hrms-tooltip-top .hrms-tooltip-arrow {
+    border-top-color: rgba(30, 41, 59, 0.96);
+}
+
+body.dark .hrms-tooltip-bottom .hrms-tooltip-arrow {
+    border-bottom-color: rgba(30, 41, 59, 0.96);
+}
+
+/* Info Tooltip Indicator Badge (.hrms-info-tooltip-btn) */
+.hrms-info-tooltip-btn:hover,
+.hrms-info-tooltip-btn:focus-visible {
+    opacity: 1 !important;
+    color: var(--accent) !important;
+    outline: none;
+}
+
+/* =====================================================================
+ * Performance Evaluation Form Modal Controls (.perf-eval-modal-body)
+ * Standardized Textareas, Text Boxes, Date Pickers, & Selects
+ * ===================================================================== */
+.perf-eval-modal-body {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.perf-eval-modal-body .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+}
+
+.perf-eval-modal-body .form-label {
+    font-size: 0.78125rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    user-select: none;
+}
+
+.perf-eval-modal-body .form-hint {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+    line-height: 1.35;
+}
+
+.perf-eval-modal-body .form-input,
+.perf-eval-modal-body .form-select,
+.perf-eval-modal-body .form-control {
+    width: 100%;
+    height: 38px;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.875rem;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.perf-eval-modal-body textarea.form-input,
+.perf-eval-modal-body textarea.form-control,
+.perf-eval-modal-body textarea {
+    height: auto;
+    min-height: 88px;
+    padding: 0.65rem 0.85rem;
+    line-height: 1.5;
+    font-family: inherit;
+    font-size: 0.875rem;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.perf-eval-modal-body .form-input:focus,
+.perf-eval-modal-body .form-select:focus,
+.perf-eval-modal-body .form-control:focus,
+.perf-eval-modal-body textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.perf-eval-modal-body .form-input::placeholder,
+.perf-eval-modal-body .form-control::placeholder,
+.perf-eval-modal-body textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* Qualitative Textarea Highlights */
+.perf-eval-modal-body .perf-textarea-strengths {
+    border-color: color-mix(in srgb, var(--success, #059669) 35%, var(--border));
+}
+
+.perf-eval-modal-body .perf-textarea-strengths:focus {
+    border-color: var(--success, #059669);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--success, #059669) 20%, transparent);
+}
+
+.perf-eval-modal-body .perf-textarea-improvements {
+    border-color: color-mix(in srgb, var(--warning, #d97706) 35%, var(--border));
+}
+
+.perf-eval-modal-body .perf-textarea-improvements:focus {
+    border-color: var(--warning, #d97706);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--warning, #d97706) 20%, transparent);
+}
+
+.perf-eval-modal-body .perf-textarea-feedback {
+    border-color: color-mix(in srgb, var(--accent) 25%, var(--border));
+}
+
+.perf-eval-modal-body .perf-textarea-feedback:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+/* Development Recommendations Card */
+.perf-development-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg, 8px);
+    padding: 1.25rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.perf-development-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 25%, var(--border));
+}
+
+/* Dark mode adjustments */
+body.dark .perf-eval-modal-body .perf-textarea-strengths {
+    border-color: color-mix(in srgb, #10b981 40%, var(--border));
+}
+
+body.dark .perf-eval-modal-body .perf-textarea-improvements {
+    border-color: color-mix(in srgb, #f59e0b 40%, var(--border));
+}
+
+body.dark .perf-eval-modal-body .perf-textarea-feedback {
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+/* Responsive adjustments for mobile screens */
+@media (max-width: 768px) {
+    .perf-eval-modal-body .modal-form-grid,
+    .perf-eval-modal-body .perf-development-card > div {
+        grid-template-columns: 1fr !important;
+    }
+}
+

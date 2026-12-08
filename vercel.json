@@ -1,0 +1,30 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/ess.html",
+      "destination": "/ess.html"
+    },
+    {
+      "source": "/ess",
+      "destination": "/ess.html"
+    },
+    {
+      "source": "/ess/(.*)",
+      "destination": "/ess.html"
+    },
+    {
+      "source": "/app/public.html",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/public.html",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
